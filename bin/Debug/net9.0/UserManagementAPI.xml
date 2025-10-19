@@ -1,0 +1,369 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>UserManagementAPI</name>
+    </assembly>
+    <members>
+        <member name="T:UserManagementAPI.Controllers.UsersController">
+            <summary>
+            Controller for managing user operations
+            </summary>
+        </member>
+        <member name="M:UserManagementAPI.Controllers.UsersController.#ctor(UserManagementAPI.Services.UserService,Microsoft.Extensions.Logging.ILogger{UserManagementAPI.Controllers.UsersController})">
+            <summary>
+            Initializes a new instance of the UsersController
+            </summary>
+            <param name="userService">User service for business logic</param>
+            <param name="logger">Logger for logging operations</param>
+        </member>
+        <member name="M:UserManagementAPI.Controllers.UsersController.GetUsers">
+            <summary>
+            Gets all users
+            </summary>
+            <returns>List of all users</returns>
+            <response code="200">Returns the list of users</response>
+        </member>
+        <member name="M:UserManagementAPI.Controllers.UsersController.GetUser(System.Int32)">
+            <summary>
+            Gets a specific user by ID
+            </summary>
+            <param name="id">User ID</param>
+            <returns>User details</returns>
+            <response code="200">Returns the user</response>
+            <response code="404">User not found</response>
+        </member>
+        <member name="M:UserManagementAPI.Controllers.UsersController.GetUsersByDepartment(System.String)">
+            <summary>
+            Gets users by department
+            </summary>
+            <param name="department">Department name</param>
+            <returns>List of users in the specified department</returns>
+            <response code="200">Returns the list of users in the department</response>
+        </member>
+        <member name="M:UserManagementAPI.Controllers.UsersController.CreateUser(UserManagementAPI.DTOs.CreateUserDto)">
+            <summary>
+            Creates a new user
+            </summary>
+            <param name="createUserDto">User creation data</param>
+            <returns>Created user</returns>
+            <response code="201">User created successfully</response>
+            <response code="400">Invalid input data</response>
+            <response code="409">Email already exists</response>
+        </member>
+        <member name="M:UserManagementAPI.Controllers.UsersController.UpdateUser(System.Int32,UserManagementAPI.DTOs.UpdateUserDto)">
+            <summary>
+            Updates an existing user
+            </summary>
+            <param name="id">User ID</param>
+            <param name="updateUserDto">User update data</param>
+            <returns>Updated user</returns>
+            <response code="200">User updated successfully</response>
+            <response code="400">Invalid input data</response>
+            <response code="404">User not found</response>
+            <response code="409">Email already exists</response>
+        </member>
+        <member name="M:UserManagementAPI.Controllers.UsersController.DeleteUser(System.Int32)">
+            <summary>
+            Deletes a user by ID
+            </summary>
+            <param name="id">User ID</param>
+            <returns>No content if successful</returns>
+            <response code="204">User deleted successfully</response>
+            <response code="404">User not found</response>
+        </member>
+        <member name="T:UserManagementAPI.DTOs.CreateUserDto">
+            <summary>
+            Data transfer object for creating a new user
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.CreateUserDto.FirstName">
+            <summary>
+            User's first name
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.CreateUserDto.LastName">
+            <summary>
+            User's last name
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.CreateUserDto.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.CreateUserDto.Department">
+            <summary>
+            User's department
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.CreateUserDto.JobTitle">
+            <summary>
+            User's job title
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.CreateUserDto.PhoneNumber">
+            <summary>
+            User's phone number
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.DTOs.UpdateUserDto">
+            <summary>
+            Data transfer object for updating an existing user
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.UpdateUserDto.FirstName">
+            <summary>
+            User's first name
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.UpdateUserDto.LastName">
+            <summary>
+            User's last name
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.UpdateUserDto.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.UpdateUserDto.Department">
+            <summary>
+            User's department
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.UpdateUserDto.JobTitle">
+            <summary>
+            User's job title
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.UpdateUserDto.PhoneNumber">
+            <summary>
+            User's phone number
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.DTOs.UpdateUserDto.IsActive">
+            <summary>
+            Whether the user is active
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Middleware.AuthenticationMiddleware">
+            <summary>
+            Middleware for token-based authentication
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Middleware.TokenValidationResult">
+            <summary>
+            Result of token validation
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Middleware.AuthenticationMiddlewareExtensions">
+            <summary>
+            Extension method to register the AuthenticationMiddleware
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Middleware.ErrorHandlingMiddleware">
+            <summary>
+            Middleware for global error handling and consistent error responses
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Middleware.ErrorHandlingMiddlewareExtensions">
+            <summary>
+            Extension method to register the ErrorHandlingMiddleware
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Middleware.RequestLoggingMiddleware">
+            <summary>
+            Middleware for logging HTTP requests and responses
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Middleware.RequestLoggingMiddlewareExtensions">
+            <summary>
+            Extension method to register the RequestLoggingMiddleware
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Models.User">
+            <summary>
+            Represents a user in the system
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.Id">
+            <summary>
+            Unique identifier for the user
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.FirstName">
+            <summary>
+            User's first name
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.LastName">
+            <summary>
+            User's last name
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.Department">
+            <summary>
+            User's department
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.JobTitle">
+            <summary>
+            User's job title
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.PhoneNumber">
+            <summary>
+            User's phone number
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.CreatedAt">
+            <summary>
+            Date when the user was created
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.UpdatedAt">
+            <summary>
+            Date when the user was last updated
+            </summary>
+        </member>
+        <member name="P:UserManagementAPI.Models.User.IsActive">
+            <summary>
+            Whether the user is active
+            </summary>
+        </member>
+        <member name="T:UserManagementAPI.Services.UserService">
+            <summary>
+            Service for managing user operations
+            </summary>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.#ctor">
+            <summary>
+            Initializes a new instance of the UserService with sample data
+            </summary>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.AddUserToIndexes(UserManagementAPI.Models.User)">
+            <summary>
+            Helper method to add user to all indexes
+            </summary>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.RemoveUserFromIndexes(UserManagementAPI.Models.User)">
+            <summary>
+            Helper method to remove user from all indexes
+            </summary>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.GetAllUsers">
+            <summary>
+            Gets all users
+            </summary>
+            <returns>List of all users</returns>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.GetUserById(System.Int32)">
+            <summary>
+            Gets a user by ID
+            </summary>
+            <param name="id">User ID</param>
+            <returns>User if found, null otherwise</returns>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.GetUsersByDepartment(System.String)">
+            <summary>
+            Gets users by department
+            </summary>
+            <param name="department">Department name</param>
+            <returns>List of users in the specified department</returns>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.CreateUser(UserManagementAPI.DTOs.CreateUserDto)">
+            <summary>
+            Creates a new user
+            </summary>
+            <param name="createUserDto">User creation data</param>
+            <returns>Created user</returns>
+            <exception cref="T:System.ArgumentException">Thrown when email already exists or invalid data provided</exception>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.UpdateUser(System.Int32,UserManagementAPI.DTOs.UpdateUserDto)">
+            <summary>
+            Updates an existing user
+            </summary>
+            <param name="id">User ID</param>
+            <param name="updateUserDto">User update data</param>
+            <returns>Updated user if found, null otherwise</returns>
+            <exception cref="T:System.ArgumentException">Thrown when email already exists</exception>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.DeleteUser(System.Int32)">
+            <summary>
+            Deletes a user by ID
+            </summary>
+            <param name="id">User ID</param>
+            <returns>True if user was deleted, false if not found</returns>
+        </member>
+        <member name="M:UserManagementAPI.Services.UserService.EmailExists(System.String,System.Nullable{System.Int32})">
+            <summary>
+            Checks if email already exists
+            </summary>
+            <param name="email">Email to check</param>
+            <param name="excludeUserId">User ID to exclude from check (for updates)</param>
+            <returns>True if email exists, false otherwise</returns>
+        </member>
+        <member name="T:UserManagementAPI.Validation.AllowedDepartmentsAttribute">
+            <summary>
+            Custom validation attribute to ensure department is from allowed list
+            </summary>
+        </member>
+        <member name="M:UserManagementAPI.Validation.AllowedDepartmentsAttribute.IsValid(System.Object)">
+            <summary>
+            Determines whether the specified value is valid
+            </summary>
+            <param name="value">The value to validate</param>
+            <returns>True if the value is valid, false otherwise</returns>
+        </member>
+        <member name="M:UserManagementAPI.Validation.AllowedDepartmentsAttribute.FormatErrorMessage(System.String)">
+            <summary>
+            Formats the error message for validation failures
+            </summary>
+            <param name="name">The name of the field being validated</param>
+            <returns>Formatted error message</returns>
+        </member>
+        <member name="T:UserManagementAPI.Validation.NameValidationAttribute">
+            <summary>
+            Custom validation attribute for name fields (first name, last name)
+            </summary>
+        </member>
+        <member name="M:UserManagementAPI.Validation.NameValidationAttribute.IsValid(System.Object)">
+            <summary>
+            Determines whether the specified value is valid
+            </summary>
+            <param name="value">The value to validate</param>
+            <returns>True if the value is valid, false otherwise</returns>
+        </member>
+        <member name="M:UserManagementAPI.Validation.NameValidationAttribute.FormatErrorMessage(System.String)">
+            <summary>
+            Formats the error message for validation failures
+            </summary>
+            <param name="name">The name of the field being validated</param>
+            <returns>Formatted error message</returns>
+        </member>
+        <member name="T:UserManagementAPI.Validation.PhoneNumberValidationAttribute">
+            <summary>
+            Custom validation attribute for phone number format
+            </summary>
+        </member>
+        <member name="M:UserManagementAPI.Validation.PhoneNumberValidationAttribute.IsValid(System.Object)">
+            <summary>
+            Determines whether the specified value is valid
+            </summary>
+            <param name="value">The value to validate</param>
+            <returns>True if the value is valid, false otherwise</returns>
+        </member>
+        <member name="M:UserManagementAPI.Validation.PhoneNumberValidationAttribute.FormatErrorMessage(System.String)">
+            <summary>
+            Formats the error message for validation failures
+            </summary>
+            <param name="name">The name of the field being validated</param>
+            <returns>Formatted error message</returns>
+        </member>
+    </members>
+</doc>
